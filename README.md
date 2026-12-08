@@ -2,7 +2,7 @@
 
 ![Rota Certa](docs/imagens/1-capa.png)
 
-Radar de passagens aéreas que pesquisa preços sozinho, guarda o histórico e avisa no celular quando vale a pena comprar.
+Radar de passagens aéreas que pesquisa preços sozinho, guarda o histórico e avisa no celular quando vale a pena comprar, explicando o porquê. A ideia é responder "qual é a melhor viagem para mim", e não só "quanto custa este voo".
 
 > **Projeto pessoal em desenvolvimento.** Esta é a versão pública do código: os dados pessoais (e-mails de alerta, viagens e histórico real de preços) ficam num repositório privado. Os arquivos em `config/` são exemplos.
 >
@@ -11,6 +11,22 @@ Radar de passagens aéreas que pesquisa preços sozinho, guarda o histórico e a
 ## Por que existe
 
 Comparar preço de voo em vários sites toma tempo, e o melhor preço aparece e some. Quis um sistema que fizesse isso por mim e, no caminho, aprender Python, dados, automação e desenvolvimento com IA.
+
+## O que o Rota Certa faz diferente
+
+Os alertas de preço comuns (Google Voos, Kayak, Skyscanner) acompanham **uma rota em uma data** e avisam quando o preço muda. O Rota Certa parte de outra pergunta: **qual é a melhor viagem para mim**, e não só "quanto custa este voo".
+
+| Alerta de preço comum | Rota Certa |
+|---|---|
+| Uma rota e uma data por alerta | Várias datas de ida e de volta numa única pesquisa, e vários destinos lado a lado para a mesma viagem, com o mais barato do momento em destaque |
+| "O preço mudou" | O aviso explica o porquê: ficou abaixo do seu alvo, é o menor preço já visto ou caiu forte desde a última consulta. E não repete o mesmo aviso em 12 h |
+| Mostra só o preço de agora | Guarda o histórico de cada pesquisa e compara com o menor já visto |
+| Datas fixas | Calendário com cores por dia e o período mais barato de cada destino em outros meses, para você saber se vale mudar a data |
+| Só o que você pediu | Aba "Descubra": destinos que você não estava vigiando, no período mais barato |
+| Preço sem contexto | Diz de onde veio o preço (ao vivo, cache das últimas 48 h ou simulado), e dado de teste nunca se mistura com dado real |
+| Os dados ficam com o site | O histórico é seu, em arquivos abertos, pronto para análise |
+
+**Para onde vai (em desenvolvimento):** investigar o que você ainda não pensou em procurar. Pedir Buenos Aires e o sistema mostrar que voar para Montevidéu e seguir de barco, combinar trechos por terra ou inverter a ordem dos destinos sai mais barato, com o custo total da viagem e se a economia compensa.
 
 ## Como funciona
 
@@ -63,8 +79,8 @@ Uso IA (Claude) como par de programação. Eu defino o problema, as regras e as 
 
 ## Próximos passos
 
-- Sugerir rotas alternativas mais baratas (aeroporto vizinho, trecho por terra, outra ordem de destinos) com o custo total comparado.
-- Incluir hospedagem no cálculo da viagem.
+- Rotas alternativas: aeroporto vizinho, trecho por terra e outra ordem de destinos, com o custo total comparado.
+- Hospedagem no cálculo, para comparar o custo da viagem inteira e não só do voo.
 
 ## Regras do projeto
 
