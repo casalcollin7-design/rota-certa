@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(1) translate(-272 -243)">
+  <path d="M80 430 Q200 425 255 290" fill="none" stroke="#F2B705" stroke-width="28" stroke-dasharray="6 44" stroke-linecap="round"/>
+  <g transform="translate(190 50) scale(11) rotate(45 12 12)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#0B3B3C"/></g>
+  </g>
+</svg>

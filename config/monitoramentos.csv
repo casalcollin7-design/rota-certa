@@ -1,0 +1,7 @@
+monitor_id,tipo,descricao,origens,destino,ida,volta,passageiros,rotulo_email,ativo,observacao
+voo_ba_gru,voo,São Paulo (GRU) → Buenos Aires (AEP),GRU,AEP,2026-12-30,2027-01-03,2,São Paulo para Buenos Aires,sim,
+voo_ba_sp_cpq,voo,"São Paulo e Campinas (CGH, GRU, VCP) → Buenos Aires (AEP)",CGH|GRU|VCP,AEP,2026-12-30,2027-01-03,2,"São Paulo, Campinas para Buenos Aires",sim,
+voo_puj,voo,São Paulo (GRU) → Punta Cana (PUJ),GRU,PUJ,2027-03-11,2027-03-18,1,São Paulo para Punta Cana,sim,
+voo_scl,voo,São Paulo (GRU) → Santiago (SCL),GRU,SCL,2027-03-11,2027-03-20,1,São Paulo para Santiago,sim,
+hotel_exemplo_puj,hotel,Hotel Exemplo,,Punta Cana,2027-03-11,2027-03-18,2,Hotel Exemplo,sim,
+hoteis_puj,hoteis_destino,Hotéis em Punta Cana (all-inclusive),,Punta Cana,2027-03-11,2027-03-18,2,hotéis em Punta Cana,sim,

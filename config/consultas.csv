@@ -1,0 +1,4 @@
+consulta_id,descricao,origem,destino,idas,voltas,adultos,diretos,preco_alvo_brl,ativo,observacao
+exemplo_lis,EXEMPLO · São Paulo (GRU) → Lisboa (LIS),GRU,LIS,2027-05-10|2027-05-11,2027-05-20|2027-05-21,2,preferir,6000,sim,Consulta de exemplo
+exemplo_mvd,EXEMPLO · São Paulo (GRU) → Montevidéu (MVD),GRU,MVD,2027-05-10,2027-05-17,2,sim,2500,sim,Consulta de exemplo
+exemplo_scl,EXEMPLO · São Paulo (GRU) → Santiago (SCL),GRU,SCL,2027-05-10,,1,preferir,,sim,Exemplo só de ida

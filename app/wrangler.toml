@@ -1,0 +1,22 @@
+# Configuração do servidor no Cloudflare Workers (plano gratuito: 100 mil pedidos por dia).
+# Valores secretos NÃO ficam aqui: são cadastrados com `npx wrangler secret put NOME`.
+name = "flight-intelligence"
+main = "worker/index.ts"
+compatibility_date = "2025-09-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+# Valores públicos (não são segredos). GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET,
+# GITHUB_TOKEN e SESSION_SECRET são cadastrados como segredos no painel do Cloudflare.
+REPOSITORIO = "SEU-USUARIO/SEU-REPOSITORIO"
+LOGINS_PERMITIDOS = "seu-login-do-github"
+# Nome mostrado no topo do app (só aparência; não muda o login nem quem pode entrar).
+# Dá para trocar dentro do app, em Conta > Seu nome (fica salvo naquele aparelho).
+NOMES = "seu-login-do-github=Seu Nome"
+RAMO_CODIGO = "main"
+RAMO_DADOS = "dados-monitor"

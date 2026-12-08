@@ -1,0 +1,11 @@
+# Cabeçalhos de segurança para as páginas do app (lidos pelo Cloudflare na publicação).
+# - nosniff: o navegador não "adivinha" o tipo de um arquivo.
+# - frame-ancestors/X-Frame-Options: nenhum outro site pode mostrar o app dentro dele (evita cliques enganados).
+# - Referrer-Policy: ao abrir um link externo, o outro site não vê o endereço completo do app.
+# - Permissions-Policy: o app não usa câmera, microfone nem localização.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

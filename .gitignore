@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+credentials*.json
+token*.json
+
+# App (PWA + servidor Cloudflare)
+app/node_modules/
+app/dist/
+app/.wrangler/
+app/.dev.vars
+
+# Arquivos baixados por ferramentas (não fazem parte do projeto)
+*.tar.gz

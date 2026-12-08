@@ -1,0 +1,8 @@
+[project]
+name = "flight-intelligence"
+version = "0.1.0"
+description = "Plataforma pessoal de inteligência de viagens"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

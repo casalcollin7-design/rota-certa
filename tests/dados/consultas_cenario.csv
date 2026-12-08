@@ -1,0 +1,6 @@
+consulta_id,descricao,origem,destino,idas,voltas,adultos,diretos,preco_alvo_brl,ativo,observacao
+mar27_bue,São Paulo (GRU) → Buenos Aires (EZE/AEP),GRU,BUE,2027-03-11|2027-03-12,2027-03-18|2027-03-19|2027-03-21|2027-03-22,2,preferir,,sim,BUE = todos os aeroportos de Buenos Aires
+mar27_scl,São Paulo (GRU) → Santiago (SCL),GRU,SCL,2027-03-11|2027-03-12,2027-03-18|2027-03-19|2027-03-21|2027-03-22,2,preferir,,sim,
+mar27_puj,São Paulo (GRU) → Punta Cana (PUJ),GRU,PUJ,2027-03-11|2027-03-12,2027-03-18|2027-03-19|2027-03-21|2027-03-22,2,preferir,,sim,
+mar27_ctg,São Paulo (GRU) → Cartagena (CTG),GRU,CTG,2027-03-11|2027-03-12,2027-03-18|2027-03-19|2027-03-21|2027-03-22,2,preferir,,sim,
+mar27_adz,São Paulo (GRU) → San Andrés (ADZ),GRU,ADZ,2027-03-11|2027-03-12,2027-03-18|2027-03-19|2027-03-21|2027-03-22,2,preferir,,sim,Provavelmente sem voo direto; o monitor cai para voos com conexão

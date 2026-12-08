@@ -1,0 +1,95 @@
+# Monitor de preços: pesquisa os voos de config/consultas.csv, guarda o histórico
+# no ramo "dados-monitor" e envia alertas quando o preço cai.
+#
+# SEGURANÇA: o agendamento só roda depois que você criar a variável
+# MONITOR_ATIVO = sim (Settings > Secrets and variables > Actions > Variables).
+# Para desligar, mude para "nao" ou apague a variável. Nada mais precisa mudar.
+name: Monitor de voos
+# Nome de cada execução: o app reconhece a sua pelo id da pesquisa.
+run-name: ${{ inputs.consulta && format('Pesquisa nova {0}', inputs.consulta) || 'Monitor de voos' }}
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # a cada 3 horas (horário UTC; 12:17 UTC = 9:17 em Brasília)
+  workflow_dispatch:          # botão "Run workflow" na aba Actions
+    inputs:
+      simular:
+        description: "Usar preços simulados (teste sem chave de API)"
+        type: boolean
+        default: false
+      resumo:
+        description: "Enviar resumo de todos os preços (bom para testar o Telegram/e-mail)"
+        type: boolean
+        default: true
+      consulta:
+        description: "Pesquisar só esta consulta_id (o app usa logo depois de salvar uma pesquisa)"
+        type: string
+        default: ""
+
+concurrency:
+  group: monitor-voos
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # necessário para gravar o histórico no ramo dados-monitor
+
+jobs:
+  monitor:
+    if: github.event_name == 'workflow_dispatch' || vars.MONITOR_ATIVO == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # O monitor usa só a biblioteca padrão do Python: não precisa de pip install.
+
+      - name: Abrir o histórico (ramo dados-monitor)
+        run: |
+          git config user.name "flight-intelligence-monitor"
+          git config user.email "monitor@users.noreply.github.com"
+          if git fetch --depth=1 origin dados-monitor; then
+            git worktree add dados-monitor FETCH_HEAD
+            git -C dados-monitor checkout -B dados-monitor
+          else
+            git worktree add --orphan -b dados-monitor dados-monitor
+          fi
+
+      - name: Pesquisar preços e enviar alertas
+        env:
+          PYTHONPATH: src
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          DUFFEL_TOKEN: ${{ secrets.DUFFEL_TOKEN }}
+          DUFFEL_MAX_BUSCAS: ${{ vars.DUFFEL_MAX_BUSCAS || '3' }}
+          CONSULTA: ${{ inputs.consulta }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
+          SMTP_SENHA: ${{ secrets.SMTP_SENHA }}
+          EMAIL_ALERTAS_PARA: ${{ secrets.EMAIL_ALERTAS_PARA }}
+          RESUMO_HORA_UTC: ${{ vars.RESUMO_HORA_UTC || '12' }}
+        run: |
+          ARGS=()
+          PASTA="dados-monitor/real"
+          if [ "${{ inputs.simular }}" = "true" ]; then ARGS+=(--simular); PASTA="dados-monitor/simulado"; fi
+          if [ "${{ inputs.resumo }}" = "true" ]; then ARGS+=(--resumo); fi
+          # Pedido do app: só a pesquisa recém-salva. O valor vem por variável (nunca colado no
+          # comando), entre aspas, e o Python ainda confere o formato do id.
+          if [ -n "$CONSULTA" ]; then ARGS+=("--consulta=$CONSULTA"); fi
+          # Nas execuções agendadas, um resumo por dia: sai na primeira execução a partir das
+          # 12 UTC (9 h em Brasília) que ainda não tenha enviado o de hoje. Assim, mesmo quando o
+          # GitHub atrasa a execução das 9 h, o resumo chega (só que um pouco mais tarde).
+          if [ "${{ github.event_name }}" = "schedule" ]; then ARGS+=(--resumo-diario); fi
+          python -m flight_intelligence.monitor.executar --estado "$PASTA" "${ARGS[@]}"
+
+      - name: Gravar o histórico
+        if: always()
+        run: |
+          cd dados-monitor
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Monitor: execução de $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git push origin dados-monitor && exit 0; sleep $((i*5)); git pull --rebase origin dados-monitor || true; done
+          exit 1
