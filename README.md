@@ -10,7 +10,7 @@ Radar de passagens aéreas que pesquisa preços sozinho, guarda o histórico e a
 
 ## Por que existe
 
-Comparar preço de voo em vários sites toma tempo, e o melhor preço aparece e some. Quis um sistema que fizesse isso por mim e, no caminho, aprender Python, dados, automação e desenvolvimento com IA.
+Comparar preços de voo em vários sites toma tempo, e o melhor preço costuma aparecer em poucos deles. Eu queria um sistema que fizesse isso por mim e, no caminho, aprender Python, dados, automação e desenvolvimento com IA.
 
 ## O que o Rota Certa faz diferente
 
@@ -18,15 +18,15 @@ Os alertas de preço comuns (Google Voos, Kayak, Skyscanner) acompanham **uma ro
 
 | Alerta de preço comum | Rota Certa |
 |---|---|
-| Uma rota e uma data por alerta | Várias datas de ida e de volta numa única pesquisa, e vários destinos lado a lado para a mesma viagem, com o mais barato do momento em destaque |
-| "O preço mudou" | O aviso explica o porquê: ficou abaixo do seu alvo, é o menor preço já visto ou caiu forte desde a última consulta. E não repete o mesmo aviso em 12 h |
+| Uma rota e uma data por alerta | Várias datas de ida e de volta numa única pesquisa e vários destinos lado a lado para a mesma viagem, com o mais barato do momento em destaque |
+| "O preço mudou" | O aviso explica o motivo: o preço ficou abaixo do seu alvo, é o menor já visto ou caiu forte desde a última consulta. E o mesmo aviso não se repete em 12 h |
 | Mostra só o preço de agora | Guarda o histórico de cada pesquisa e compara com o menor já visto |
 | Datas fixas | Calendário com cores por dia e o período mais barato de cada destino em outros meses, para você saber se vale mudar a data |
 | Só o que você pediu | Aba "Descubra": destinos que você não estava vigiando, no período mais barato |
-| Preço sem contexto | Diz de onde veio o preço (ao vivo, cache das últimas 48 h ou simulado), e dado de teste nunca se mistura com dado real |
+| Preço sem contexto | Mostra de onde veio o preço (ao vivo, cache das últimas 48 h ou simulado). Dado de teste nunca se mistura com dado real |
 | Os dados ficam com o site | O histórico é seu, em arquivos abertos, pronto para análise |
 
-**Para onde vai (em desenvolvimento):** investigar o que você ainda não pensou em procurar. Pedir Buenos Aires e o sistema mostrar que voar para Montevidéu e seguir de barco, combinar trechos por terra ou inverter a ordem dos destinos sai mais barato, com o custo total da viagem e se a economia compensa.
+**Próximo passo:** investigar o que você ainda não pensou em procurar. Por exemplo: você pede Buenos Aires e o sistema mostra que sai mais barato voar para Montevidéu e seguir de barco, combinar trechos por terra ou inverter a ordem dos destinos, com o custo total da viagem e se a economia compensa.
 
 ## Como funciona
 
@@ -34,12 +34,12 @@ Os alertas de preço comuns (Google Voos, Kayak, Skyscanner) acompanham **uma ro
 
 | Etapa | O que faz | Onde está no código |
 |---|---|---|
-| Cadastro | Rotas, datas flexíveis, número de adultos, só diretos ou não e preço-alvo num CSV. Novas pesquisas entram pelo app, sem mudar o código | `config/consultas.csv` |
-| Coleta | Rotina agendada no GitHub Actions a cada 3 h consulta a API oficial da Travelpayouts (sem raspagem de sites). Duffel fica como fonte opcional ao vivo | `.github/workflows/monitor.yml`, `src/flight_intelligence/fontes/` |
+| Cadastro | Rotas, datas flexíveis, número de adultos, preferência por voo direto e preço-alvo ficam num CSV. Novas pesquisas entram pelo app, sem mudar o código | `config/consultas.csv` |
+| Coleta | Rotina agendada no GitHub Actions a cada 3 h consulta a API oficial da Travelpayouts (sem raspagem de sites). A Duffel fica como fonte opcional de preços ao vivo | `.github/workflows/monitor.yml`, `src/flight_intelligence/fontes/` |
 | Histórico | Cada consulta vira uma linha com data, fonte e `tipo_dado` (`ao_vivo`, `cache`, `email_alerta` ou `simulado`): dado de teste nunca se mistura com dado real | `src/flight_intelligence/monitor/estado.py` |
-| Regras | Alerta quando o preço fica abaixo do alvo ou cai em relação à última consulta | `src/flight_intelligence/monitor/regras.py` |
+| Regras | Alerta quando o preço fica abaixo do alvo, é o menor já visto ou cai em relação à última consulta | `src/flight_intelligence/monitor/regras.py` |
 | Análise | Leitura dos alertas do Google Voos recebidos por e-mail e estatísticas com pandas (mínimo, mediana, percentis) | `src/flight_intelligence/ingest/`, `scripts/analise_historico.py` |
-| Alertas | Telegram (com botões para conferir a oferta) e e-mail, resumo diário às 9 h | `src/flight_intelligence/notificar.py` |
+| Alertas | Telegram (com botões para conferir a oferta) e e-mail, com resumo diário às 9 h | `src/flight_intelligence/notificar.py` |
 | App | PWA em React + TypeScript (Vite): painel, calendário de preços por dia, sugestões de destinos, edição de pesquisas | `app/src/` |
 | Servidor | Cloudflare Worker: login pelo GitHub (OAuth), segredos fora do celular, cache de consultas | `app/worker/` |
 
@@ -57,7 +57,7 @@ Python 3.12 · pandas · pytest · GitHub Actions · React 18 · TypeScript · V
 
 ## Qualidade
 
-- Mais de 140 testes automatizados (pytest no Python, Vitest no app e no servidor), rodando a cada pull request.
+- Mais de 140 testes automatizados (pytest no Python e Vitest no app e no servidor), que rodam a cada pull request.
 - Toda mudança entra por pull request na `main`.
 - Segredos (tokens de API, Telegram, e-mail) ficam só nos cofres do GitHub e do Cloudflare, nunca no código.
 
